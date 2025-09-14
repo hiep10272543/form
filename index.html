@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form CRM</title>
+    <style>
+      tr,
+      td {
+        padding: 6px;
+        border-spacing: 0px;
+        border-width: 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="crmWebToEntityForm"
+      style="width: 100%; max-width: 600px; margin: auto"
+    >
+      <form id="crmForm" accept-charset="UTF-8">
+        <input
+          type="text"
+          style="display: none"
+          name="ID"
+          value="04bd4063-0681-39d9-557d-75a476ec1c04"
+        />
+        <input
+          type="text"
+          style="display: none"
+          name="Companycode"
+          value="bhgm8aul"
+        />
+        <input type="text" style="display: none" name="AllowURL" value="*" />
+        <input
+          type="text"
+          style="display: none"
+          name="FormKey"
+          value="k5ohGjDjC+4cR5xPq1CSIoiGO+DBiSlJYrWkOvTv5Ig="
+        />
+
+        <table
+          style="
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            color: #212121;
+          "
+        >
+          <tr>
+            <td
+              colspan="2"
+              align="left"
+              style="color: #212121; font-family: Misafont; font-size: 13px"
+            >
+              <strong>Form</strong>
+            </td>
+          </tr>
+          <br />
+          <tr>
+            <td
+              style="text-align: left; font-size: 14px; font-family: Misafont"
+            >
+              Họ và đệm
+            </td>
+            <td>
+              <input
+                style="width: 60%; max-width: 250px"
+                type="text"
+                name="FirstName"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td
+              style="text-align: left; font-size: 14px; font-family: Misafont"
+            >
+              Tên<span style="color: red">*</span>
+            </td>
+            <td>
+              <input
+                style="width: 60%; max-width: 250px"
+                type="text"
+                name="LastName"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td
+              style="text-align: left; font-size: 14px; font-family: Misafont"
+            >
+              ĐT di động
+            </td>
+            <td>
+              <input
+                style="width: 60%; max-width: 250px"
+                type="text"
+                name="Mobile"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td
+              style="text-align: left; font-size: 14px; font-family: Misafont"
+            >
+              Tổ chức
+            </td>
+            <td>
+              <input
+                style="width: 60%; max-width: 250px"
+                type="text"
+                name="CompanyName"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td
+              colspan="2"
+              align="center"
+              style="text-align: left; padding-top: 15px; font-size: 13px"
+            >
+              <input
+                type="submit"
+                style="font-size: 13px; color: #212121"
+                id="formsubmit"
+                value="Gửi"
+              />
+              <input
+                type="reset"
+                name="reset"
+                style="font-size: 13px; color: #212121"
+                value="Đặt lại"
+              />
+            </td>
+          </tr>
+        </table>
+      </form>
+    </div>
+
+    <script>
+      var mndFileds = ["LastName"];
+      var fldLangVal = ["Tên"];
+
+      function checkMandatory() {
+        for (let i = 0; i < mndFileds.length; i++) {
+          let fieldObj = document.forms["crmForm"][mndFileds[i]];
+          if (fieldObj) {
+            if (fieldObj.value.trim().length === 0) {
+              alert(fldLangVal[i] + " không được để trống.");
+              fieldObj.focus();
+              return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      document
+        .getElementById("crmForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault(); // chặn redirect mặc định
+
+          if (!checkMandatory()) return;
+
+          let form = e.target;
+          let formData = new FormData(form);
+
+          document.getElementById("formsubmit").disabled = true;
+
+          try {
+            let res = await fetch(
+              "https://amisapp.misa.vn/crm/gc/api/open/WebForm/savecollection",
+              {
+                method: "POST",
+                body: formData,
+              }
+            );
+
+            if (res.ok) {
+              alert("Gửi thành công!");
+              form.reset();
+            } else {
+              alert("Có lỗi xảy ra, vui lòng thử lại.");
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Không thể gửi dữ liệu.");
+          } finally {
+            document.getElementById("formsubmit").disabled = false;
+          }
+        });
+    </script>
+  </body>
+</html>
